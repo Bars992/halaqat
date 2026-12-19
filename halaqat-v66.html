@@ -811,7 +811,7 @@ function qCount(){const el=document.getElementById('qn');if(!el)return;const s=q
 function partRange(k){const o=E[k];if(!o||o.s1===''||o.s1==null)return null;const C=CUM(),s1=+o.s1,s2=(o.s2===''||o.s2==null)?s1:+o.s2;if(s2<s1)return null;
  const v1=Math.min(Math.max(1,+o.v1||1),SUR[s1][1]),v2=Math.min(+o.v2||SUR[s2][1],SUR[s2][1]),a=C[s1]+v1,b=C[s2]+v2;return b<a?null:[pgOf(a),pgOf(b)]}
 function partSplit(k){const st=db.s.find(x=>x.id==E.sid),R=partRange(k),XA=k==='xr'?partAbs('xr'):null;let w=0,v=0;const L=[];if(!st||!R)return{w,v,L};for(let p=R[0];p<=R[1];p++)for(const key of ((st.pm||{})[p]||[])){const[a,i]=key.split('.');if(XA&&(+a<XA[0]||+a>XA[1]))continue;if(i==='*'){v++;const[si,vn]=svOf(+a);L.push(SUR[si][0]+' '+vn)}else w++}return{w,v,L}}
-let EXPER='tri';
+let EXPER='all';
 const triStart=d=>{const y=d.slice(0,4),m=+d.slice(5,7);return m>=9?y+'-09-01':m>=4?y+'-04-01':y+'-01-01'};
 const fdc=d=>new Date(d+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
 function bilanBlock(s,date,per){const from=per==='all'?'':triStart(date),R=db.r.filter(r=>r.s==s.id&&r.date<=date&&(!from||r.date>=from)),pres=R.filter(r=>!['Absent','Absent excusé'].includes(r.st)),M=new Set();
